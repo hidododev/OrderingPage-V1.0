@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite | Self Order Kiosk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        🦬 <span>WestStop</span>
+    </div>
+
+    <div class="header-right">
+
+        <img
+            src="Halal.webp"
+            alt="Halal Certified"
+            class="halal-logo"
+        >
+
+        <div class="cart-button" onclick="location.href='cart.html'">
+            🛒
+            <span id="cart-count">0</span>
+        </div>
+
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <h1>Welcome to The WestStop!</h1>
+
+    <p>Jakarta's First Texas Style Fast food made with fresh ingredients and pure love!</p>
+    <p>A Love From Dallas, Texas to The World</p>
+
+    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+        Start Ordering
+    </button>
+
+</section>
+
+<section class="categories">
+
+    <button class="active">All</button>
+    <button>Burgers</button>
+    <button>Chicken</button>
+    <button>Fries</button>
+    <button>Drinks</button>
+
+</section>
+
+<section class="menu" id="menu">
+
+    <!-- Burger -->
+
+    <div class="card">
+
+        <img src="Beef B.jpe" alt="Burger">
+
+        <div class="info">
+
+            <h2>Beef Brisket Sandwich</h2>
+
+            <p>A Juicy Texas Style Brisket Cutted Into Big Chunks. Served with pickles, Cheese, condiments, and a bucket of love!</p>
+
+            <div class="bottom">
+
+                <span>Rp.85,000</span>
+
+                <button onclick="openPopup('Beef Brisket Sandwich',85000)">
+                Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Chicken -->
+
+    <div class="card">
+
+        <img src="Brisket.jpe" alt="Chicken">
+
+        <div class="info">
+
+            <h2>Texas Style BBQ Platter</h2>
+
+            <p>A Platter of Texas Style Barbecues from Beef Brisket, Chicken and Beef Sausage, Slow Cooked Beef Steak, and an assorted pickles.</p>
+
+            <div class="bottom">
+
+                <span>Rp.350,000</span>
+
+                    <button onclick="openPopup('Texas Style BBQ Platter',350000)">
+                        Add
+                    </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Fries -->
+
+    <div class="card">
+
+        <img src="Soggy Fries.jpg" alt="Fries">
+
+        <div class="info">
+
+            <h2>Texas Style Soggy Cheese Fries</h2>
+
+            <p>A Texas Style Soggy Cheese Fries topped with jalapenos and baked not fried! Also Baked with pure love!</p>
+
+            <div class="bottom">
+
+                <span>Rp.35,000</span>
+
+                <button onclick="openPopup('Texas Style Soggy Cheese Fries',35000)">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Cola -->
+
+    <div class="card">
+
+        <img src="Coke.jpe" alt="Cola">
+
+        <div class="info">
+
+            <h2>Free Flow Coke</h2>
+
+            <p>A Free Flow of Classic Coke choices from Fanta, Sprite, to Coca-cola and even Coke Zero!</p>
+
+            <div class="bottom">
+
+                <span>Rp15.000</span>
+
+<button onclick="openPopup('Free Flow Coke',15000)">
+    Add
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <button class="checkout-btn" onclick="location.href='cart.html'">
+        View Cart →
+    </button>
+
+</footer>
+
+<script src="script.js"></script>
+
+<!-- ===== Add To Cart Popup ===== -->
+
+<div id="popup" class="popup">
+
+    <div class="popup-box">
+
+        <h2 id="popup-name">Food Name</h2>
+
+        <p id="popup-price">Rp 0</p>
+
+        <label>Special Instructions</label>
+
+        <textarea
+            id="popup-notes"
+            placeholder="Example: No onions, extra ketchup..."
+        ></textarea>
+
+        <label>Quantity</label>
+
+        <div class="popup-qty">
+
+            <button onclick="changePopupQty(-1)">−</button>
+
+            <span id="popup-qty">1</span>
+
+            <button onclick="changePopupQty(1)">+</button>
+
+        </div>
+
+        <h3 id="popup-total">
+            Total: Rp 0
+        </h3>
+
+        <div class="popup-buttons">
+
+            <button class="cancel-btn" onclick="closePopup()">
+                Cancel
+            </button>
+
+            <button class="add-btn" onclick="confirmAdd()">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

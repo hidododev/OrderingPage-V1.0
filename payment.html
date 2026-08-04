@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite | Payment</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .payment-page{
+            max-width:1000px;
+            margin:40px auto;
+            padding:0 20px 80px;
+        }
+
+        .payment-page h1{
+            color:#166534;
+            font-size:42px;
+            margin-bottom:30px;
+        }
+
+        .container{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+
+        .card{
+            background:white;
+            border-radius:20px;
+            padding:25px;
+            box-shadow:0 4px 15px rgba(0,0,0,.08);
+        }
+
+        .card h2{
+            margin-bottom:20px;
+            color:#166534;
+        }
+
+        #order-summary{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        .summary-item{
+            display:flex;
+            justify-content:space-between;
+            font-size:18px;
+        }
+
+        .total{
+            margin-top:20px;
+            padding-top:20px;
+            border-top:2px solid #eee;
+            display:flex;
+            justify-content:space-between;
+            font-size:28px;
+            font-weight:700;
+            color:#16a34a;
+        }
+
+        .methods{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:15px;
+            margin-bottom:30px;
+        }
+
+        .method{
+            border:2px solid #d1fae5;
+            border-radius:18px;
+            padding:20px;
+            text-align:center;
+            cursor:pointer;
+            transition:.25s;
+        }
+
+        .method:hover,
+        .method.active{
+            background:#16a34a;
+            color:white;
+            border-color:#16a34a;
+        }
+
+        .method .icon{
+            font-size:40px;
+            margin-bottom:10px;
+        }
+
+        .pay-btn{
+            width:100%;
+            border:none;
+            background:#16a34a;
+            color:white;
+            font-size:22px;
+            font-weight:700;
+            padding:18px;
+            border-radius:16px;
+            cursor:pointer;
+            transition:.25s;
+        }
+
+        .pay-btn:hover{
+            background:#15803d;
+        }
+
+        @media(max-width:800px){
+
+            .container{
+                grid-template-columns:1fr;
+            }
+
+            .methods{
+                grid-template-columns:1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        🥗 FreshBite
+    </div>
+
+    <div class="cart-button">
+        🛒
+        <span id="cart-count">0</span>
+    </div>
+
+</header>
+
+<div class="payment-page">
+
+    <h1>Payment</h1>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Order Summary</h2>
+
+            <div id="order-summary"></div>
+
+            <div class="total">
+                <span>Total</span>
+                <span id="payment-total">Rp 0</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Select Payment</h2>
+
+            <div class="methods">
+
+                <div class="method active">
+                    <div class="icon">💳</div>
+                    Card
+                </div>
+
+                <div class="method">
+                    <div class="icon">📱</div>
+                    QRIS
+                </div>
+
+                <div class="method">
+                    <div class="icon">💵</div>
+                    Cash
+                </div>
+
+            </div>
+
+            <button class="pay-btn" onclick="pay()">
+                Pay Now
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+const summary = document.getElementById("order-summary");
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let subtotal = 0;
+
+cart.forEach(item=>{
+
+    subtotal += item.price * item.qty;
+
+    summary.innerHTML += `
+        <div class="summary-item">
+            <span>${item.name} × ${item.qty}</span>
+            <span>Rp ${(item.price*item.qty).toLocaleString()}</span>
+        </div>
+    `;
+
+});
+
+const total = subtotal * 1.10;
+
+document.getElementById("payment-total").innerText =
+"Rp " + total.toLocaleString();
+
+document.querySelectorAll(".method").forEach(card=>{
+
+    card.onclick = ()=>{
+
+        document.querySelectorAll(".method")
+        .forEach(c=>c.classList.remove("active"));
+
+        card.classList.add("active");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
